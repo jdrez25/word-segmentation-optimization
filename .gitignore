@@ -1,0 +1,23 @@
+# Speech corpora belong outside the repository.
+data/
+raw/
+*-syl.txt
+*.cha
+*.wav
+
+# Local runs
+/rerun*/
+/order_results/
+/diagnostics/
+/fixed_budget.json
+/unseen.json
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+.DS_Store
