@@ -1,0 +1,718 @@
+{
+  "python": "3.14.6",
+  "fold_rule": "SHA-256 of space-joined UTF-8 syllables, full unsigned big-endian integer mod 5",
+  "unseen_score": "zero, including for unseen prefixes",
+  "abstain_rule": "skip candidate if any of its three pairs has zero training count",
+  "en": {
+    "sha256": "f9078a1c1a96906be26a6ebdbe58172a2aa8117a4006d9365db2098a072405d7",
+    "rejected": 1,
+    "unique_sequences": 15531,
+    "ambiguous_sequences": 5,
+    "reference": {
+      "utterances": 28353,
+      "gold": 68286,
+      "syllables": 117918,
+      "pairs": 89565,
+      "eligible": 47040,
+      "eligible_gold": 37271,
+      "novel_syllables": 0,
+      "novel_pairs": 0,
+      "novel_prefixes": 0,
+      "utterances_with_novel_pair": 0,
+      "eligible_unseen_pair_in_window": 0,
+      "eligible_gold_unseen_pair_in_window": 0,
+      "novel_syllables_rate": 0.0,
+      "novel_pairs_rate": 0.0,
+      "novel_prefixes_rate": 0.0,
+      "utterances_with_novel_pair_rate": 0.0,
+      "eligible_unseen_pair_in_window_rate": 0.0,
+      "eligible_gold_unseen_pair_in_window_rate": 0.0,
+      "zero": {
+        "cuts": 18011,
+        "hits": 17449,
+        "false_cuts": 562,
+        "precision": 0.9687968463716617,
+        "missed": 50837,
+        "recall": 0.25552821954719857,
+        "f1": 0.40439412725818974
+      },
+      "abstain": {
+        "cuts": 18011,
+        "hits": 17449,
+        "false_cuts": 562,
+        "precision": 0.9687968463716617,
+        "missed": 50837,
+        "recall": 0.25552821954719857,
+        "f1": 0.40439412725818974
+      },
+      "novel_dip": {
+        "cuts": 0,
+        "hits": 0,
+        "false_cuts": 0,
+        "precision": null
+      }
+    },
+    "pooled": {
+      "utterances": 28353,
+      "gold": 68286,
+      "syllables": 117918,
+      "pairs": 89565,
+      "eligible": 47040,
+      "eligible_gold": 37271,
+      "novel_syllables": 914,
+      "novel_pairs": 14503,
+      "novel_prefixes": 629,
+      "utterances_with_novel_pair": 8468,
+      "eligible_unseen_pair_in_window": 19264,
+      "eligible_gold_unseen_pair_in_window": 14689,
+      "novel_syllables_rate": 0.007751149103614376,
+      "novel_pairs_rate": 0.1619270920560487,
+      "novel_prefixes_rate": 0.007022832579690727,
+      "utterances_with_novel_pair_rate": 0.29866328078157517,
+      "eligible_unseen_pair_in_window_rate": 0.4095238095238095,
+      "eligible_gold_unseen_pair_in_window_rate": 0.3941133857422661,
+      "zero": {
+        "cuts": 15562,
+        "hits": 15283,
+        "false_cuts": 279,
+        "precision": 0.9820717131474104,
+        "missed": 53003,
+        "recall": 0.22380868699294146,
+        "f1": 0.36454059727125276
+      },
+      "abstain": {
+        "cuts": 10962,
+        "hits": 10720,
+        "false_cuts": 242,
+        "precision": 0.9779237365444262,
+        "missed": 57566,
+        "recall": 0.1569867908502475,
+        "f1": 0.2705431051887745
+      },
+      "novel_dip": {
+        "cuts": 4600,
+        "hits": 4563,
+        "false_cuts": 37,
+        "precision": 0.9919565217391304
+      }
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "train_n": 23189,
+        "test_n": 5164,
+        "train_types": 12455,
+        "test_types": 3076,
+        "overlap": 0,
+        "test": {
+          "utterances": 5164,
+          "gold": 13506,
+          "syllables": 22636,
+          "pairs": 17472,
+          "eligible": 9277,
+          "eligible_gold": 7349,
+          "novel_syllables": 181,
+          "novel_pairs": 2880,
+          "novel_prefixes": 119,
+          "utterances_with_novel_pair": 1704,
+          "eligible_unseen_pair_in_window": 3781,
+          "eligible_gold_unseen_pair_in_window": 2889,
+          "novel_syllables_rate": 0.007996112387347588,
+          "novel_pairs_rate": 0.16483516483516483,
+          "novel_prefixes_rate": 0.006810897435897436,
+          "utterances_with_novel_pair_rate": 0.32997676219984506,
+          "eligible_unseen_pair_in_window_rate": 0.4075671014336531,
+          "eligible_gold_unseen_pair_in_window_rate": 0.39311470948428356,
+          "zero": {
+            "cuts": 3109,
+            "hits": 3050,
+            "false_cuts": 59,
+            "precision": 0.9810228369250563,
+            "missed": 10456,
+            "recall": 0.22582555901081,
+            "f1": 0.367138128197412
+          },
+          "abstain": {
+            "cuts": 2183,
+            "hits": 2130,
+            "false_cuts": 53,
+            "precision": 0.9757214841960604,
+            "missed": 11376,
+            "recall": 0.15770768547312305,
+            "f1": 0.2715278220409204
+          },
+          "novel_dip": {
+            "cuts": 926,
+            "hits": 920,
+            "false_cuts": 6,
+            "precision": 0.9935205183585313
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "train_n": 22021,
+        "test_n": 6332,
+        "train_types": 12414,
+        "test_types": 3117,
+        "overlap": 0,
+        "test": {
+          "utterances": 6332,
+          "gold": 14050,
+          "syllables": 24472,
+          "pairs": 18140,
+          "eligible": 9417,
+          "eligible_gold": 7433,
+          "novel_syllables": 188,
+          "novel_pairs": 2899,
+          "novel_prefixes": 130,
+          "utterances_with_novel_pair": 1718,
+          "eligible_unseen_pair_in_window": 3891,
+          "eligible_gold_unseen_pair_in_window": 2933,
+          "novel_syllables_rate": 0.007682249101013403,
+          "novel_pairs_rate": 0.15981256890848952,
+          "novel_prefixes_rate": 0.007166482910694598,
+          "utterances_with_novel_pair_rate": 0.2713202779532533,
+          "eligible_unseen_pair_in_window_rate": 0.41318891366677285,
+          "eligible_gold_unseen_pair_in_window_rate": 0.3945916857258173,
+          "zero": {
+            "cuts": 3057,
+            "hits": 3005,
+            "false_cuts": 52,
+            "precision": 0.9829898593392215,
+            "missed": 11045,
+            "recall": 0.21387900355871886,
+            "f1": 0.35131817384696323
+          },
+          "abstain": {
+            "cuts": 2125,
+            "hits": 2079,
+            "false_cuts": 46,
+            "precision": 0.9783529411764705,
+            "missed": 11971,
+            "recall": 0.14797153024911033,
+            "f1": 0.2570633693972179
+          },
+          "novel_dip": {
+            "cuts": 932,
+            "hits": 926,
+            "false_cuts": 6,
+            "precision": 0.9935622317596566
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_n": 23092,
+        "test_n": 5261,
+        "train_types": 12412,
+        "test_types": 3119,
+        "overlap": 0,
+        "test": {
+          "utterances": 5261,
+          "gold": 13229,
+          "syllables": 23286,
+          "pairs": 18025,
+          "eligible": 9461,
+          "eligible_gold": 7510,
+          "novel_syllables": 189,
+          "novel_pairs": 3002,
+          "novel_prefixes": 130,
+          "utterances_with_novel_pair": 1735,
+          "eligible_unseen_pair_in_window": 4040,
+          "eligible_gold_unseen_pair_in_window": 3106,
+          "novel_syllables_rate": 0.00811646482865241,
+          "novel_pairs_rate": 0.16654646324549238,
+          "novel_prefixes_rate": 0.007212205270457697,
+          "utterances_with_novel_pair_rate": 0.32978521193689414,
+          "eligible_unseen_pair_in_window_rate": 0.42701617165204525,
+          "eligible_gold_unseen_pair_in_window_rate": 0.41358189081225033,
+          "zero": {
+            "cuts": 3111,
+            "hits": 3053,
+            "false_cuts": 58,
+            "precision": 0.9813564770170363,
+            "missed": 10176,
+            "recall": 0.23078086023131,
+            "f1": 0.3736842105263158
+          },
+          "abstain": {
+            "cuts": 2142,
+            "hits": 2096,
+            "false_cuts": 46,
+            "precision": 0.9785247432306255,
+            "missed": 11133,
+            "recall": 0.1584397913674503,
+            "f1": 0.2727213584021859
+          },
+          "novel_dip": {
+            "cuts": 969,
+            "hits": 957,
+            "false_cuts": 12,
+            "precision": 0.9876160990712074
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_n": 23088,
+        "test_n": 5265,
+        "train_types": 12457,
+        "test_types": 3074,
+        "overlap": 0,
+        "test": {
+          "utterances": 5265,
+          "gold": 13418,
+          "syllables": 22899,
+          "pairs": 17634,
+          "eligible": 9478,
+          "eligible_gold": 7481,
+          "novel_syllables": 194,
+          "novel_pairs": 2780,
+          "novel_prefixes": 132,
+          "utterances_with_novel_pair": 1635,
+          "eligible_unseen_pair_in_window": 3752,
+          "eligible_gold_unseen_pair_in_window": 2884,
+          "novel_syllables_rate": 0.008471985676230403,
+          "novel_pairs_rate": 0.1576499943291369,
+          "novel_prefixes_rate": 0.00748553929908132,
+          "utterances_with_novel_pair_rate": 0.31054131054131057,
+          "eligible_unseen_pair_in_window_rate": 0.39586410635155095,
+          "eligible_gold_unseen_pair_in_window_rate": 0.3855099585616896,
+          "zero": {
+            "cuts": 3205,
+            "hits": 3157,
+            "false_cuts": 48,
+            "precision": 0.9850234009360375,
+            "missed": 10261,
+            "recall": 0.23528096586674616,
+            "f1": 0.3798351681405282
+          },
+          "abstain": {
+            "cuts": 2287,
+            "hits": 2248,
+            "false_cuts": 39,
+            "precision": 0.9829470922606034,
+            "missed": 11170,
+            "recall": 0.16753614547622597,
+            "f1": 0.2862782553326966
+          },
+          "novel_dip": {
+            "cuts": 918,
+            "hits": 909,
+            "false_cuts": 9,
+            "precision": 0.9901960784313726
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_n": 22022,
+        "test_n": 6331,
+        "train_types": 12386,
+        "test_types": 3145,
+        "overlap": 0,
+        "test": {
+          "utterances": 6331,
+          "gold": 14083,
+          "syllables": 24625,
+          "pairs": 18294,
+          "eligible": 9407,
+          "eligible_gold": 7498,
+          "novel_syllables": 162,
+          "novel_pairs": 2942,
+          "novel_prefixes": 118,
+          "utterances_with_novel_pair": 1676,
+          "eligible_unseen_pair_in_window": 3800,
+          "eligible_gold_unseen_pair_in_window": 2877,
+          "novel_syllables_rate": 0.006578680203045685,
+          "novel_pairs_rate": 0.16081775445501256,
+          "novel_prefixes_rate": 0.006450202252104515,
+          "utterances_with_novel_pair_rate": 0.26472911072500394,
+          "eligible_unseen_pair_in_window_rate": 0.4039545019666206,
+          "eligible_gold_unseen_pair_in_window_rate": 0.3837023206188317,
+          "zero": {
+            "cuts": 3080,
+            "hits": 3018,
+            "false_cuts": 62,
+            "precision": 0.9798701298701299,
+            "missed": 11065,
+            "recall": 0.21430093019953134,
+            "f1": 0.3516867680475441
+          },
+          "abstain": {
+            "cuts": 2225,
+            "hits": 2167,
+            "false_cuts": 58,
+            "precision": 0.9739325842696629,
+            "missed": 11916,
+            "recall": 0.1538734644606973,
+            "f1": 0.2657591366200638
+          },
+          "novel_dip": {
+            "cuts": 855,
+            "hits": 851,
+            "false_cuts": 4,
+            "precision": 0.9953216374269006
+          }
+        }
+      }
+    ]
+  },
+  "de": {
+    "sha256": "7fbbd4d0abfc7e400724fbe343c34f81d4f9493eb0b776a327da62e5d761c273",
+    "rejected": 0,
+    "unique_sequences": 6860,
+    "ambiguous_sequences": 1,
+    "reference": {
+      "utterances": 9378,
+      "gold": 27646,
+      "syllables": 49674,
+      "pairs": 40296,
+      "eligible": 24822,
+      "eligible_gold": 17908,
+      "novel_syllables": 0,
+      "novel_pairs": 0,
+      "novel_prefixes": 0,
+      "utterances_with_novel_pair": 0,
+      "eligible_unseen_pair_in_window": 0,
+      "eligible_gold_unseen_pair_in_window": 0,
+      "novel_syllables_rate": 0.0,
+      "novel_pairs_rate": 0.0,
+      "novel_prefixes_rate": 0.0,
+      "utterances_with_novel_pair_rate": 0.0,
+      "eligible_unseen_pair_in_window_rate": 0.0,
+      "eligible_gold_unseen_pair_in_window_rate": 0.0,
+      "zero": {
+        "cuts": 9473,
+        "hits": 8748,
+        "false_cuts": 725,
+        "precision": 0.9234666948168478,
+        "missed": 18898,
+        "recall": 0.3164291398393981,
+        "f1": 0.4713489048735149
+      },
+      "abstain": {
+        "cuts": 9473,
+        "hits": 8748,
+        "false_cuts": 725,
+        "precision": 0.9234666948168478,
+        "missed": 18898,
+        "recall": 0.3164291398393981,
+        "f1": 0.4713489048735149
+      },
+      "novel_dip": {
+        "cuts": 0,
+        "hits": 0,
+        "false_cuts": 0,
+        "precision": null
+      }
+    },
+    "pooled": {
+      "utterances": 9378,
+      "gold": 27646,
+      "syllables": 49674,
+      "pairs": 40296,
+      "eligible": 24822,
+      "eligible_gold": 17908,
+      "novel_syllables": 634,
+      "novel_pairs": 8321,
+      "novel_prefixes": 467,
+      "utterances_with_novel_pair": 4241,
+      "eligible_unseen_pair_in_window": 11774,
+      "eligible_gold_unseen_pair_in_window": 8076,
+      "novel_syllables_rate": 0.012763216169424649,
+      "novel_pairs_rate": 0.20649692277149095,
+      "novel_prefixes_rate": 0.011589239626761961,
+      "utterances_with_novel_pair_rate": 0.45222862017487736,
+      "eligible_unseen_pair_in_window_rate": 0.47433728144388043,
+      "eligible_gold_unseen_pair_in_window_rate": 0.4509716327898146,
+      "zero": {
+        "cuts": 8039,
+        "hits": 7607,
+        "false_cuts": 432,
+        "precision": 0.9462619728821993,
+        "missed": 20039,
+        "recall": 0.27515734645156625,
+        "f1": 0.42634160011209193
+      },
+      "abstain": {
+        "cuts": 5226,
+        "hits": 4873,
+        "false_cuts": 353,
+        "precision": 0.9324531190202832,
+        "missed": 22773,
+        "recall": 0.17626419735223903,
+        "f1": 0.2964833292771964
+      },
+      "novel_dip": {
+        "cuts": 2813,
+        "hits": 2734,
+        "false_cuts": 79,
+        "precision": 0.9719161038037682
+      }
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "train_n": 7740,
+        "test_n": 1638,
+        "train_types": 5506,
+        "test_types": 1354,
+        "overlap": 0,
+        "test": {
+          "utterances": 1638,
+          "gold": 5481,
+          "syllables": 9561,
+          "pairs": 7923,
+          "eligible": 4938,
+          "eligible_gold": 3587,
+          "novel_syllables": 125,
+          "novel_pairs": 1643,
+          "novel_prefixes": 96,
+          "utterances_with_novel_pair": 845,
+          "eligible_unseen_pair_in_window": 2331,
+          "eligible_gold_unseen_pair_in_window": 1615,
+          "novel_syllables_rate": 0.01307394623993306,
+          "novel_pairs_rate": 0.20737094534898398,
+          "novel_prefixes_rate": 0.0121166224914805,
+          "utterances_with_novel_pair_rate": 0.5158730158730159,
+          "eligible_unseen_pair_in_window_rate": 0.47205346294046174,
+          "eligible_gold_unseen_pair_in_window_rate": 0.45023696682464454,
+          "zero": {
+            "cuts": 1620,
+            "hits": 1533,
+            "false_cuts": 87,
+            "precision": 0.9462962962962963,
+            "missed": 3948,
+            "recall": 0.2796934865900383,
+            "f1": 0.43177017321504013
+          },
+          "abstain": {
+            "cuts": 1058,
+            "hits": 984,
+            "false_cuts": 74,
+            "precision": 0.9300567107750473,
+            "missed": 4497,
+            "recall": 0.17952928297755885,
+            "f1": 0.30096345006881786
+          },
+          "novel_dip": {
+            "cuts": 562,
+            "hits": 549,
+            "false_cuts": 13,
+            "precision": 0.9768683274021353
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "train_n": 7557,
+        "test_n": 1821,
+        "train_types": 5467,
+        "test_types": 1393,
+        "overlap": 0,
+        "test": {
+          "utterances": 1821,
+          "gold": 5543,
+          "syllables": 9883,
+          "pairs": 8062,
+          "eligible": 4938,
+          "eligible_gold": 3600,
+          "novel_syllables": 138,
+          "novel_pairs": 1690,
+          "novel_prefixes": 99,
+          "utterances_with_novel_pair": 873,
+          "eligible_unseen_pair_in_window": 2360,
+          "eligible_gold_unseen_pair_in_window": 1663,
+          "novel_syllables_rate": 0.013963371445917232,
+          "novel_pairs_rate": 0.20962540312577524,
+          "novel_prefixes_rate": 0.012279831307367898,
+          "utterances_with_novel_pair_rate": 0.4794069192751236,
+          "eligible_unseen_pair_in_window_rate": 0.477926285945727,
+          "eligible_gold_unseen_pair_in_window_rate": 0.46194444444444444,
+          "zero": {
+            "cuts": 1545,
+            "hits": 1468,
+            "false_cuts": 77,
+            "precision": 0.9501618122977347,
+            "missed": 4075,
+            "recall": 0.26483853508930183,
+            "f1": 0.4142212189616253
+          },
+          "abstain": {
+            "cuts": 1002,
+            "hits": 936,
+            "false_cuts": 66,
+            "precision": 0.9341317365269461,
+            "missed": 4607,
+            "recall": 0.16886162727764747,
+            "f1": 0.28601986249045075
+          },
+          "novel_dip": {
+            "cuts": 543,
+            "hits": 532,
+            "false_cuts": 11,
+            "precision": 0.9797421731123389
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_n": 7311,
+        "test_n": 2067,
+        "train_types": 5451,
+        "test_types": 1409,
+        "overlap": 0,
+        "test": {
+          "utterances": 2067,
+          "gold": 5746,
+          "syllables": 10693,
+          "pairs": 8626,
+          "eligible": 5251,
+          "eligible_gold": 3710,
+          "novel_syllables": 110,
+          "novel_pairs": 1653,
+          "novel_prefixes": 84,
+          "utterances_with_novel_pair": 870,
+          "eligible_unseen_pair_in_window": 2408,
+          "eligible_gold_unseen_pair_in_window": 1620,
+          "novel_syllables_rate": 0.01028710371270925,
+          "novel_pairs_rate": 0.19162995594713655,
+          "novel_prefixes_rate": 0.009738001391143055,
+          "utterances_with_novel_pair_rate": 0.420899854862119,
+          "eligible_unseen_pair_in_window_rate": 0.4585793182251,
+          "eligible_gold_unseen_pair_in_window_rate": 0.4366576819407008,
+          "zero": {
+            "cuts": 1741,
+            "hits": 1648,
+            "false_cuts": 93,
+            "precision": 0.9465824238943136,
+            "missed": 4098,
+            "recall": 0.28680821441002435,
+            "f1": 0.44022973153466005
+          },
+          "abstain": {
+            "cuts": 1100,
+            "hits": 1025,
+            "false_cuts": 75,
+            "precision": 0.9318181818181818,
+            "missed": 4721,
+            "recall": 0.17838496345283675,
+            "f1": 0.29944493134677186
+          },
+          "novel_dip": {
+            "cuts": 641,
+            "hits": 623,
+            "false_cuts": 18,
+            "precision": 0.9719188767550702
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_n": 7709,
+        "test_n": 1669,
+        "train_types": 5500,
+        "test_types": 1360,
+        "overlap": 0,
+        "test": {
+          "utterances": 1669,
+          "gold": 5334,
+          "syllables": 9407,
+          "pairs": 7738,
+          "eligible": 4783,
+          "eligible_gold": 3468,
+          "novel_syllables": 117,
+          "novel_pairs": 1634,
+          "novel_prefixes": 86,
+          "utterances_with_novel_pair": 816,
+          "eligible_unseen_pair_in_window": 2270,
+          "eligible_gold_unseen_pair_in_window": 1578,
+          "novel_syllables_rate": 0.012437546507919634,
+          "novel_pairs_rate": 0.21116567588524165,
+          "novel_prefixes_rate": 0.011113982941328508,
+          "utterances_with_novel_pair_rate": 0.4889155182744158,
+          "eligible_unseen_pair_in_window_rate": 0.474597532929124,
+          "eligible_gold_unseen_pair_in_window_rate": 0.45501730103806226,
+          "zero": {
+            "cuts": 1530,
+            "hits": 1438,
+            "false_cuts": 92,
+            "precision": 0.9398692810457516,
+            "missed": 3896,
+            "recall": 0.26959130108736407,
+            "f1": 0.418997668997669
+          },
+          "abstain": {
+            "cuts": 1042,
+            "hits": 966,
+            "false_cuts": 76,
+            "precision": 0.927063339731286,
+            "missed": 4368,
+            "recall": 0.18110236220472442,
+            "f1": 0.30301129234629864
+          },
+          "novel_dip": {
+            "cuts": 488,
+            "hits": 472,
+            "false_cuts": 16,
+            "precision": 0.9672131147540983
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_n": 7195,
+        "test_n": 2183,
+        "train_types": 5516,
+        "test_types": 1344,
+        "overlap": 0,
+        "test": {
+          "utterances": 2183,
+          "gold": 5542,
+          "syllables": 10130,
+          "pairs": 7947,
+          "eligible": 4912,
+          "eligible_gold": 3543,
+          "novel_syllables": 144,
+          "novel_pairs": 1701,
+          "novel_prefixes": 102,
+          "utterances_with_novel_pair": 837,
+          "eligible_unseen_pair_in_window": 2405,
+          "eligible_gold_unseen_pair_in_window": 1600,
+          "novel_syllables_rate": 0.014215202369200396,
+          "novel_pairs_rate": 0.21404303510758776,
+          "novel_prefixes_rate": 0.012835032087580219,
+          "utterances_with_novel_pair_rate": 0.38341731562070547,
+          "eligible_unseen_pair_in_window_rate": 0.48961726384364823,
+          "eligible_gold_unseen_pair_in_window_rate": 0.4515946937623483,
+          "zero": {
+            "cuts": 1603,
+            "hits": 1520,
+            "false_cuts": 83,
+            "precision": 0.9482220835932627,
+            "missed": 4022,
+            "recall": 0.2742692168892097,
+            "f1": 0.42547235829251223
+          },
+          "abstain": {
+            "cuts": 1024,
+            "hits": 962,
+            "false_cuts": 62,
+            "precision": 0.939453125,
+            "missed": 4580,
+            "recall": 0.17358354384698665,
+            "f1": 0.2930246725555894
+          },
+          "novel_dip": {
+            "cuts": 579,
+            "hits": 558,
+            "false_cuts": 21,
+            "precision": 0.9637305699481865
+          }
+        }
+      }
+    ]
+  }
+}

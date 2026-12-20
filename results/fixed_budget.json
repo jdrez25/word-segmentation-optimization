@@ -1,0 +1,328 @@
+{
+  "B_rng": "Python random.Random, seed B_seed_first + zero-based draw number",
+  "English": {
+    "B_draws": 99,
+    "B_seed_first": 270000,
+    "B_summary": {
+      "boundary_f1": {
+        "mean": 0.34660404056790955,
+        "sd": 0.0008970700521011757
+      },
+      "exact_words": {
+        "mean": 12406.050505050505,
+        "sd": 41.52166234172076
+      },
+      "false_cuts": {
+        "mean": 3055.5555555555557,
+        "sd": 38.70722714308758
+      },
+      "hits": {
+        "mean": 14955.444444444445,
+        "sd": 38.70722714308758
+      },
+      "macro_boundary_recall": {
+        "mean": 0.17158421395312043,
+        "sd": 0.00044980094388362093
+      },
+      "macro_word_precision": {
+        "mean": 0.3243452532998613,
+        "sd": 0.0005520287818090022
+      },
+      "macro_word_recall": {
+        "mean": 0.30086724838529466,
+        "sd": 0.00030957089248616034
+      },
+      "missed": {
+        "mean": 53330.555555555555,
+        "sd": 38.70722714308758
+      },
+      "precision": {
+        "mean": 0.8303505882207787,
+        "sd": 0.0021490881762860183
+      },
+      "predictions": {
+        "mean": 18011,
+        "sd": 0.0
+      },
+      "recall": {
+        "mean": 0.21901186838362832,
+        "sd": 0.0005668398667821744
+      },
+      "selected_probability_sum": {
+        "mean": 2340.8090222649303,
+        "sd": 26.480621585359867
+      },
+      "true_boundaries": {
+        "mean": 68286,
+        "sd": 0.0
+      },
+      "turns": {
+        "mean": 28353,
+        "sd": 0.0
+      }
+    },
+    "budget_histogram": {
+      "0": 17049,
+      "1": 6812,
+      "2": 2937,
+      "3": 1072,
+      "4": 335,
+      "5": 122,
+      "6": 23,
+      "7": 3
+    },
+    "comparisons": {
+      "C_minus_A": {
+        "boundary_f1_delta_pp": -0.013905466006929558,
+        "changed_turns": 385,
+        "cost_delta": -10.383916171880879,
+        "exact_word_delta": -85,
+        "hit_delta": -6,
+        "hit_delta_on_strict_cost_reductions": -6,
+        "longer_word_delta": -85,
+        "one_syllable_word_delta": 0,
+        "strict_cost_reductions": 379,
+        "turns_gaining_hits": 26,
+        "turns_losing_hits": 32,
+        "word_delta_on_strict_cost_reductions": -85
+      },
+      "D_minus_C": {
+        "boundary_f1_delta_pp": -0.02549335434603752,
+        "changed_turns": 925,
+        "cost_delta": -19.641679526028355,
+        "exact_word_delta": 609,
+        "hit_delta": -11,
+        "hit_delta_on_strict_cost_reductions": -11,
+        "longer_word_delta": -302,
+        "one_syllable_word_delta": 911,
+        "strict_cost_reductions": 923,
+        "turns_gaining_hits": 59,
+        "turns_losing_hits": 70,
+        "word_delta_on_strict_cost_reductions": 608
+      }
+    },
+    "file": "English-syl.txt",
+    "rejected": {
+      "empty_syllable": 1
+    },
+    "rules": {
+      "A": {
+        "boundary_f1": 0.40439412725818974,
+        "exact_words": 14148,
+        "false_cuts": 562,
+        "hits": 17449,
+        "macro_boundary_recall": 0.1990982725881382,
+        "macro_word_precision": 0.34676367496174926,
+        "macro_word_recall": 0.31331915066440513,
+        "missed": 50837,
+        "precision": 0.9687968463716617,
+        "predictions": 18011,
+        "recall": 0.25552821954719857,
+        "selected_probability_sum": 291.6604102696464,
+        "true_boundaries": 68286,
+        "turns": 28353
+      },
+      "C": {
+        "boundary_f1": 0.40425507259812044,
+        "exact_words": 14063,
+        "false_cuts": 568,
+        "hits": 17443,
+        "macro_boundary_recall": 0.19903316210498018,
+        "macro_word_precision": 0.34571818216935135,
+        "macro_word_recall": 0.31284208400651103,
+        "missed": 50843,
+        "precision": 0.9684637166176225,
+        "predictions": 18011,
+        "recall": 0.255440353806051,
+        "selected_probability_sum": 281.2764940977655,
+        "true_boundaries": 68286,
+        "turns": 28353
+      },
+      "D": {
+        "boundary_f1": 0.4040001390546601,
+        "exact_words": 14672,
+        "false_cuts": 579,
+        "hits": 17432,
+        "macro_boundary_recall": 0.19897383469502308,
+        "macro_word_precision": 0.35130207939699,
+        "macro_word_recall": 0.3152824989429582,
+        "missed": 50854,
+        "precision": 0.9678529787352174,
+        "predictions": 18011,
+        "recall": 0.25527926661394723,
+        "selected_probability_sum": 261.63481457173714,
+        "true_boundaries": 68286,
+        "turns": 28353
+      }
+    },
+    "sha256": "f9078a1c1a96906be26a6ebdbe58172a2aa8117a4006d9365db2098a072405d7",
+    "turns": 28353,
+    "turns_k_ge_2": 4492
+  },
+  "German": {
+    "B_draws": 99,
+    "B_seed_first": 270099,
+    "B_summary": {
+      "boundary_f1": {
+        "mean": 0.3850787298617251,
+        "sd": 0.0017224249087367835
+      },
+      "exact_words": {
+        "mean": 4550.686868686868,
+        "sd": 34.937742431606466
+      },
+      "false_cuts": {
+        "mean": 2326.131313131313,
+        "sd": 31.967345093700285
+      },
+      "hits": {
+        "mean": 7146.868686868687,
+        "sd": 31.967345093700285
+      },
+      "macro_boundary_recall": {
+        "mean": 0.2177597545327819,
+        "sd": 0.0010969480956639142
+      },
+      "macro_word_precision": {
+        "mean": 0.28519174906197725,
+        "sd": 0.001378877205551896
+      },
+      "macro_word_recall": {
+        "mean": 0.24857181502893258,
+        "sd": 0.0008640145646945141
+      },
+      "missed": {
+        "mean": 20499.131313131315,
+        "sd": 31.967345093700285
+      },
+      "precision": {
+        "mean": 0.7544461825048756,
+        "sd": 0.003374574590277656
+      },
+      "predictions": {
+        "mean": 9473,
+        "sd": 0.0
+      },
+      "recall": {
+        "mean": 0.25851366153760713,
+        "sd": 0.0011563099578130748
+      },
+      "selected_probability_sum": {
+        "mean": 1449.17135231624,
+        "sd": 20.32250637449482
+      },
+      "true_boundaries": {
+        "mean": 27646,
+        "sd": 0.0
+      },
+      "turns": {
+        "mean": 9378,
+        "sd": 0.0
+      }
+    },
+    "budget_histogram": {
+      "0": 4245,
+      "1": 2516,
+      "2": 1495,
+      "3": 701,
+      "4": 286,
+      "5": 95,
+      "6": 35,
+      "7": 5
+    },
+    "comparisons": {
+      "C_minus_A": {
+        "boundary_f1_delta_pp": 0.059268838061370184,
+        "changed_turns": 189,
+        "cost_delta": -5.753549908730019,
+        "exact_word_delta": -46,
+        "hit_delta": 11,
+        "hit_delta_on_strict_cost_reductions": 11,
+        "longer_word_delta": -46,
+        "one_syllable_word_delta": 0,
+        "strict_cost_reductions": 189,
+        "turns_gaining_hits": 33,
+        "turns_losing_hits": 21,
+        "word_delta_on_strict_cost_reductions": -46
+      },
+      "D_minus_C": {
+        "boundary_f1_delta_pp": 0.1077615237479458,
+        "changed_turns": 722,
+        "cost_delta": -18.694982862918017,
+        "exact_word_delta": 342,
+        "hit_delta": 20,
+        "hit_delta_on_strict_cost_reductions": 20,
+        "longer_word_delta": -310,
+        "one_syllable_word_delta": 652,
+        "strict_cost_reductions": 720,
+        "turns_gaining_hits": 106,
+        "turns_losing_hits": 87,
+        "word_delta_on_strict_cost_reductions": 340
+      }
+    },
+    "file": "German-syl.txt",
+    "rejected": {},
+    "rules": {
+      "A": {
+        "boundary_f1": 0.4713489048735149,
+        "exact_words": 6027,
+        "false_cuts": 725,
+        "hits": 8748,
+        "macro_boundary_recall": 0.2650985912127429,
+        "macro_word_precision": 0.33611898160842496,
+        "macro_word_recall": 0.2785087409687538,
+        "missed": 18898,
+        "precision": 0.9234666948168478,
+        "predictions": 9473,
+        "recall": 0.3164291398393981,
+        "selected_probability_sum": 162.3230608918479,
+        "true_boundaries": 27646,
+        "turns": 9378
+      },
+      "C": {
+        "boundary_f1": 0.4719415932541286,
+        "exact_words": 5981,
+        "false_cuts": 714,
+        "hits": 8759,
+        "macro_boundary_recall": 0.2653954087495917,
+        "macro_word_precision": 0.33452914115102217,
+        "macro_word_recall": 0.2777884635210291,
+        "missed": 18887,
+        "precision": 0.9246278897920406,
+        "predictions": 9473,
+        "recall": 0.31682702741807134,
+        "selected_probability_sum": 156.56951098311788,
+        "true_boundaries": 27646,
+        "turns": 9378
+      },
+      "D": {
+        "boundary_f1": 0.47301920849160806,
+        "exact_words": 6323,
+        "false_cuts": 694,
+        "hits": 8779,
+        "macro_boundary_recall": 0.2657028927259576,
+        "macro_word_precision": 0.34381835907747615,
+        "macro_word_recall": 0.28239711018821706,
+        "missed": 18867,
+        "precision": 0.9267391533832999,
+        "predictions": 9473,
+        "recall": 0.3175504593792954,
+        "selected_probability_sum": 137.87452812019987,
+        "true_boundaries": 27646,
+        "turns": 9378
+      }
+    },
+    "sha256": "7fbbd4d0abfc7e400724fbe343c34f81d4f9493eb0b776a327da62e5d761c273",
+    "turns": 9378,
+    "turns_k_ge_2": 2617
+  },
+  "enumeration_cases": 15172,
+  "python": "3.14.6",
+  "rules": {
+    "A": "Strict local minima",
+    "B": "Uniform spaced cuts",
+    "C": "Minimum total cost with spacing",
+    "D": "Minimum total cost without spacing"
+  },
+  "scales": "Rates are proportions unless marked pp. Word metrics average over all turns."
+}
