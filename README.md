@@ -26,7 +26,11 @@ python3 verify.py
 
 This runs the example and shows how rounding can change which tied solution the optimizer returns. It compares the solvers with exhaustive search on **15,172** small inputs, then checks the saved counts from 3,996 shuffles and ten held-out folds. It needs only the standard library.
 
-Run `python3 -m unittest -v` for 12 regression tests. Ten use the standard library. Two test the NumPy shuffle implementation.
+Run `python3 -m unittest -v` for 17 regression tests. Fifteen use the standard library. Two test the NumPy shuffle implementation.
+
+## What happens when two solutions tie?
+
+The earliest optimum can make a word look certain. In a [nine-syllable example](TIES.md), two segmentations have exactly the same cost. One recovers all three reference words. The other recovers none. The tie analysis counts how often each boundary and exact word occurs across all optimal segmentations, without listing them.
 
 ## What changed in the study?
 
@@ -48,6 +52,7 @@ Each recovered word counts once. The [breakdown by word length](results/diagnost
 | File | What to look for |
 | --- | --- |
 | [fixed_budget.py](fixed_budget.py#L64-L88) | A backward pass computes minimum costs. A forward pass recovers the earliest optimal cuts. |
+| [ties.py](ties.py) | Counts all optimal solutions and retrieves any one by rank. |
 | [diagnose.py](diagnose.py) | Counts which boundaries and words each method gains or loses. |
 | [segment.py](segment.py) | Permutes words within utterances and refits the transition scores on each draw. |
 | [unseen.py](unseen.py) | Keeps identical syllable sequences together in five held-out folds per language. |
