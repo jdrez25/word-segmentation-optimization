@@ -22,6 +22,18 @@ class TestAnalysis(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "turns.txt"
 
+    def test_invalid_budget_summaries(self):
+        path = Path(__file__).parent / "results" / "fixed_budget.json"
+        for field in ("turns_gaining_hits", "strict_cost_reductions", "exact_words"):
+            study = json.loads(path.read_text(encoding="utf-8"))["English"]
+            comparison = study["comparisons"]["D_minus_C"]
+            if field == "exact_words":
+                study["B_summary"][field]["mean"] = -1
+            else:
+                comparison[field] = comparison["changed_turns"] + 1
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                verify.check_budget(study)
+
     def test_corrupted_shuffle_scores(self):
         # One hit in two cuts against eight true boundaries. Two draws give zero variance.
         scores = dict(gold=8, cuts=2, hits=1, precision=0.5, recall=0.125, f1=0.2)

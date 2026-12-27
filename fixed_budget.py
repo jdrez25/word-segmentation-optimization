@@ -68,7 +68,10 @@ def constrained(costs, k):
     O((m+1)(k+1)) cells and integer operations, plus linear reconstruction.
     """
     m = len(costs)
-    assert 0 <= k <= (m + 1) // 2
+    if type(k) is not int or not 0 <= k <= (m + 1) // 2:
+        raise ValueError("infeasible spaced cut budget")
+    if any(c < 0 for c in costs):
+        raise ValueError("cut costs must be nonnegative")
     if not k:
         return ()
     inf = sum(costs) + 1

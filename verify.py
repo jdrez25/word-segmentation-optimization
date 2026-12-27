@@ -194,6 +194,14 @@ def check_budget(study):
     for new, old in (("C", "A"), ("D", "C")):
         label = f"{new}_minus_{old}"
         diff = study["comparisons"][label]
+        changed = diff["changed_turns"]
+        gains, losses = diff["turns_gaining_hits"], diff["turns_losing_hits"]
+        reductions = diff["strict_cost_reductions"]
+        assert all(type(n) is int and 0 <= n <= changed
+                   for n in (changed, gains, losses, reductions)), label
+        assert gains + losses <= changed <= study["turns"], label
+        if new == "D":
+            assert changed <= study["turns_k_ge_2"], label
         hits = rules[new]["hits"] - rules[old]["hits"]
         words = rules[new]["exact_words"] - rules[old]["exact_words"]
         check_fields(diff, label, hit_delta=hits, exact_word_delta=words,
@@ -204,6 +212,13 @@ def check_budget(study):
 
     # Rule B uses the same budget on every draw, so each rate scales linearly with hits.
     summary = study["B_summary"]
+    # A segmentation with k cuts predicts k + 1 words per turn.
+    assert 0 <= summary["exact_words"]["mean"] <= study["turns"] + min(cuts, gold)
+    assert 0 <= summary["hits"]["mean"] <= min(cuts, gold)
+    for field in ("macro_boundary_recall", "macro_word_precision", "macro_word_recall"):
+        assert 0 <= summary[field]["mean"] <= 1, field
+    for key, values in summary.items():
+        assert math.isfinite(values["sd"]) and values["sd"] >= 0, key
     for key in ("true_boundaries", "predictions", "turns"):
         check_fields(summary[key], key, mean=rules["A"][key], sd=0)
     for stat in ("mean", "sd"):

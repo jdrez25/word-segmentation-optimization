@@ -36,6 +36,11 @@ class TestCuts(unittest.TestCase):
         self.assertEqual([c * 20 for c in costs[1:5]], [scale * x for x in [4, 3, 2, 3]])
         self.assertEqual(constrained(costs[1:-1], 2), (2, 4))
 
+    def test_invalid_cut_problem(self):
+        for costs, k in [([1, -5, 1], 2), ([1, 2], 2), ([2, 3], -1)]:
+            with self.subTest(costs=costs, k=k), self.assertRaises(ValueError):
+                constrained(costs, k)
+
     def test_scaling_preserves_exact_ties(self):
         for solver in (constrained, unrestricted):
             with self.subTest(solver=solver.__name__):
