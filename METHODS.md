@@ -2,6 +2,33 @@
 
 [Back to the results](README.md)
 
+## Paper and Python analysis
+
+In *Word Order and the Limits of Statistical Segmentation* (LING 2700, University of Pennsylvania), I asked whether changing word order helped a learner find word boundaries. The learner cuts where the probability of the next syllable is strictly lower than both neighboring probabilities. Here I also ask whether that spacing rule costs the learner whole words.
+
+The paper and this repository use the same 28,353 English and 9,378 German utterances. In recorded order, the original rule found 17,449 of 68,286 English boundaries and 8,748 of 27,646 German boundaries. The recorded-order scores match Table 2 of the paper.
+
+### Word order
+
+Each entry below is 100 times the difference between recorded boundary F1 and mean shuffled boundary F1. A positive value favors recorded order. The denominator counts all occurrences of the first syllable, including those at the end of a turn.
+
+| Sample | Shuffle within each utterance | Paper, Table 3 (pp) | Python run (pp) |
+| --- | --- | ---: | ---: |
+| English | Free | 2.125 | 2.129 |
+| English | Equal syllable length | 1.055 | 1.085 |
+| German | Free | 2.779 | 2.799 |
+| German | Equal syllable length | 0.293 | 0.273 |
+
+The paper used 99 draws per language and condition. Appendix A describes the browser implementation and the seed for each draw. In [segment.py](segment.py), I used 999 draws per language and condition with NumPy, starting from seed 2700 and indexing by language, condition and draw. The [saved summaries](results/order/summary.json) belong to that second run. The 99 draws for rule B below concern cut placement, a different experiment.
+
+### Held-out utterances
+
+In the paper, two turns with the same syllables in different orders went into the same fold. In [unseen.py](unseen.py), they can go into different folds. Only identical ordered sequences must stay together. The [fold results](results/unseen.json) compare two ways to score unfamiliar transitions. The paper also varied word order separately in training and testing and checked which turns moved and which pairs were familiar. The scripts here don’t reproduce all the comparisons in Tables 5–7.
+
+### Fixed number of cuts
+
+The **951** additional exact words compare D with C below. Against the original local rule A, D recovered 820 more words (20,995 versus 20,175). Neither comparison measures how well children learn words.
+
 ## Choosing the cuts
 
 For each language, [fit](fixed_budget.py#L39-L51) scores a gap between syllables `a` and `b` as `count(a,b) / count(a)`. The denominator includes final occurrences of `a`. Pairs never cross an utterance boundary.

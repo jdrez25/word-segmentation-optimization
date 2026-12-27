@@ -1,6 +1,16 @@
-# Word segmentation with a fixed number of cuts
+# Word Order and the Limits of Statistical Segmentation
 
-Two algorithms placed **27,484 word boundaries** each. Allowing neighboring cuts yielded **9 more correct boundaries** and **951 more complete words** across 37,731 English and German utterances.
+I thought a learner would find more word boundaries if I broke up familiar phrases. I shuffled the words within each utterance, fit the learner again and got the opposite result in both English and German.
+
+In my LING 2700 paper at Penn, shuffling the German sample lowered boundary F1 by **2.78 percentage points** on average. When I swapped only words with the same number of syllables, the difference fell to **0.29 points**. That second shuffle leaves every true boundary in place. It also changes fewer utterances, so the comparison alone can’t tell us how much of the difference comes from word length.
+
+[Compare the paper with the Python analysis](METHODS.md#paper-and-python-analysis) · [Check the shuffle results](results/order/summary.json)
+
+## What happens if two boundaries can be neighbors?
+
+In *yellow toy wagon*, the original learner can never recover *toy*. The transition before *toy* would have to be less likely than the one after it, and the one after it would have to be less likely than the one before it.
+
+For the follow-up I kept the number of cuts in each utterance fixed and compared two optimizers. Each placed **27,484 cuts** across **37,731 utterances**. The one that allowed adjacent cuts found **9 more correct boundaries** and **951 more whole words**. These are in-sample counts.
 
 [Read the optimizer](fixed_budget.py#L64-L88) · [See the tie-breaking test](test_fixed_budget.py#L20-L37) · [Inspect the counts](results/diagnostics/length.csv)
 
@@ -24,7 +34,7 @@ From the repository root, with Python 3.10 or newer and assertions enabled, run
 python3 verify.py
 ```
 
-This runs the example and shows how rounding can change which tied solution the optimizer returns. It compares the solvers with exhaustive search on **15,172** small inputs, then checks the saved counts from 3,996 shuffles and ten held-out folds. It needs only the standard library.
+This runs the example and shows how rounding can change which tied solution the optimizer returns. It compares the solvers with exhaustive search on **15,172** small inputs, then checks the saved counts from 3,996 shuffles and ten held-out folds in the Python analysis. It needs only the standard library.
 
 Run `python3 -m unittest -v` for 17 regression tests. Fifteen use the standard library. Two test the NumPy shuffle implementation.
 
@@ -32,7 +42,7 @@ Run `python3 -m unittest -v` for 17 regression tests. Fifteen use the standard l
 
 The earliest optimum can make a word look certain. In a [nine-syllable example](TIES.md), two segmentations have exactly the same cost. One recovers all three reference words. The other recovers none. The tie analysis counts how often each boundary and exact word occurs across all optimal segmentations, without listing them.
 
-## What changed in the study?
+## Which words did the optimizer recover?
 
 The two optimizers used identical scores, eligible positions and cut counts in each utterance. The only difference was whether cuts could be adjacent.
 
