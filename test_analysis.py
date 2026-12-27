@@ -1,9 +1,12 @@
-"""Small synthetic cases for the study's scoring and evaluation rules."""
+"""Check scoring, evaluation and the consistency of the published results."""
 
 import csv
 import json
+import shutil
 import unittest
+from contextlib import redirect_stdout
 from importlib.util import find_spec
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -22,10 +25,13 @@ class TestAnalysis(unittest.TestCase):
     def test_corrupted_shuffle_scores(self):
         # One hit in two cuts against eight true boundaries. Two draws give zero variance.
         scores = dict(gold=8, cuts=2, hits=1, precision=0.5, recall=0.125, f1=0.2)
-        stats = dict(mean=0.2, effect_pp=0, se_pp=0, q95=[0.2, 0.2])
+        stats = dict(mean=0.2, min=0.2, max=0.2, sd=0, effect_pp=0, se_pp=0,
+                     avg_hits=1, avg_cuts=2, q95=[0.2, 0.2])
         natural = {"all": scores, "outgoing": scores}
-        control = {"all": stats, "outgoing": stats}
+        control = dict(all=stats, outgoing=stats, movable=2, mean_changed=1,
+                       changed_share=0.25, changed_of_movable=0.5)
         row = {f"{den}_{key}": value for den in natural for key, value in scores.items()}
+        row["changed_turns"] = 1
 
         def check(**changes):
             with self.path.open("w", newline="", encoding="utf-8") as fp:
@@ -33,9 +39,11 @@ class TestAnalysis(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow({"draw": 0, **row})
                 writer.writerow({"draw": 1, **row, **changes})
-            return verify.check_draws(self.path, natural, control, 2)
+            return verify.check_draws(self.path, natural, control, 2, turns=4)
 
         self.assertEqual(check(), 2)
+        with self.assertRaisesRegex(AssertionError, "mean_changed"):
+            check(changed_turns=2)
         for den in natural:
             for metric in ("precision", "recall", "f1"):
                 column = f"{den}_{metric}"
@@ -99,6 +107,41 @@ class TestAnalysis(unittest.TestCase):
         self.assertEqual(result["zero"]["hits"], 1)
         self.assertEqual(result["abstain"]["cuts"], 0)
         self.assertEqual(result["novel_dip"]["hits"], 1)
+
+
+class TestPublishedResults(unittest.TestCase):
+    def test_corrupted_summaries(self):
+        source = Path(__file__).parent / "results"
+        # Change one field at a time, keeping all underlying counts intact.
+        cases = [
+            ("order/summary.json", ("de", "natural", "outgoing", "precision")),
+            ("order/summary.json", ("en", "free", "all", "sd")),
+            ("unseen.json", ("en", "folds", 2, "test", "abstain", "recall")),
+            ("unseen.json", ("de", "pooled", "novel_dip", "precision")),
+            ("fixed_budget.json", ("English", "rules", "C", "boundary_f1")),
+            ("fixed_budget.json", ("German", "B_summary", "precision", "sd")),
+            ("diagnostics/metrics.json", ("word_type", 0, "delta_pp")),
+            ("diagnostics/length_standardization.json", ("length_bands", "standardized_gap_pp")),
+        ]
+        with TemporaryDirectory() as folder:
+            trial = shutil.copytree(source, Path(folder) / "results")
+            with redirect_stdout(StringIO()):
+                verify.verify(trial)
+            for filename, keys in cases:
+                with self.subTest(filename=filename, keys=keys):
+                    path = trial / filename
+                    saved = path.read_text(encoding="utf-8")
+                    data = json.loads(saved)
+                    row = data
+                    for key in keys[:-1]:
+                        row = row[key]
+                    row[keys[-1]] += 0.01
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    try:
+                        with self.assertRaises(AssertionError):
+                            verify.verify(trial)
+                    finally:
+                        path.write_text(saved, encoding="utf-8")
 
 
 @unittest.skipUnless(find_spec("numpy"), "Order controls require NumPy")
