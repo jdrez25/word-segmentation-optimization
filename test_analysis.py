@@ -1,5 +1,6 @@
 """Small synthetic cases for the study's scoring and evaluation rules."""
 
+import csv
 import json
 import unittest
 from importlib.util import find_spec
@@ -9,6 +10,7 @@ from tempfile import TemporaryDirectory
 import diagnose
 import fixed_budget as fb
 import unseen
+import verify
 
 
 class TestAnalysis(unittest.TestCase):
@@ -16,6 +18,30 @@ class TestAnalysis(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "turns.txt"
+
+    def test_corrupted_shuffle_scores(self):
+        # One hit in two cuts against eight true boundaries. Two draws give zero variance.
+        scores = dict(gold=8, cuts=2, hits=1, precision=0.5, recall=0.125, f1=0.2)
+        stats = dict(mean=0.2, effect_pp=0, se_pp=0, q95=[0.2, 0.2])
+        natural = {"all": scores, "outgoing": scores}
+        control = {"all": stats, "outgoing": stats}
+        row = {f"{den}_{key}": value for den in natural for key, value in scores.items()}
+
+        def check(**changes):
+            with self.path.open("w", newline="", encoding="utf-8") as fp:
+                writer = csv.DictWriter(fp, fieldnames=["draw", *row])
+                writer.writeheader()
+                writer.writerow({"draw": 0, **row})
+                writer.writerow({"draw": 1, **row, **changes})
+            return verify.check_draws(self.path, natural, control, 2)
+
+        self.assertEqual(check(), 2)
+        for den in natural:
+            for metric in ("precision", "recall", "f1"):
+                column = f"{den}_{metric}"
+                with self.subTest(column=column):
+                    with self.assertRaisesRegex(AssertionError, f"draw 1.*{column}"):
+                        check(**{column: 0.25})
 
     def test_same_boundary_hits_different_words(self):
         # The final occurrences change the denominators without adding pairs.

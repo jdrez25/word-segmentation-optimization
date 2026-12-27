@@ -34,9 +34,9 @@ From the repository root, with Python 3.10 or newer and assertions enabled, run
 python3 verify.py
 ```
 
-This runs the example and shows how rounding can change which tied solution the optimizer returns. It compares the solvers with exhaustive search on **15,172** small inputs, then checks the saved counts from 3,996 shuffles and ten held-out folds in the Python analysis. It needs only the standard library.
+This runs the example and shows how rounding can change which tied solution the optimizer returns. It compares the solvers with exhaustive search on **15,172** small inputs, then checks the saved counts from 3,996 shuffles and ten held-out folds in the Python analysis. For each shuffle, it recalculates precision, recall and F1 from the counts under both denominator conventions. It needs only the standard library.
 
-Run `python3 -m unittest -v` for 17 regression tests. Fifteen use the standard library. Two test the NumPy shuffle implementation.
+Run `python3 -m unittest -v` for 18 regression tests. Sixteen use the standard library. Two test the NumPy shuffle implementation.
 
 ## What happens when two solutions tie?
 

@@ -37,6 +37,17 @@ def same(x, y):
     assert math.isclose(x, y, rel_tol=1e-10, abs_tol=1e-10), (x, y)
 
 
+def check_draw_score(path, row, column, expected):
+    # segment.py writes full-precision ratios and leaves undefined scores blank.
+    raw = row.get(column)
+    where = f"{path}, draw {row['draw']}, {column}"
+    try:
+        actual = None if raw == "" else float(raw)
+    except (TypeError, ValueError) as exc:
+        raise AssertionError(f"{where}: invalid score {raw!r}") from exc
+    assert actual == expected, f"{where}: expected {expected}, got {raw!r}"
+
+
 def check_draws(path, natural, control, draws):
     with path.open(newline="", encoding="utf-8") as fp:
         rows = list(csv.DictReader(fp))
@@ -46,8 +57,10 @@ def check_draws(path, natural, control, draws):
         for row in rows:
             gold, cuts, hits = (int(row[f"{den}_{k}"]) for k in ("gold", "cuts", "hits"))
             assert gold == natural[den]["gold"] and 0 <= hits <= min(cuts, gold)
+            check_draw_score(path, row, f"{den}_precision", hits / cuts if cuts else None)
+            check_draw_score(path, row, f"{den}_recall", hits / gold if gold else None)
             f1 = 2 * hits / (gold + cuts)
-            same(f1, float(row[f"{den}_f1"]))
+            check_draw_score(path, row, f"{den}_f1", f1)
             values.append(f1)
         stats = control[den]
         avg = statistics.mean(values)
