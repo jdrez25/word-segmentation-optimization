@@ -4,7 +4,7 @@
 
 ## Paper and Python analysis
 
-In *Word Order and the Limits of Statistical Segmentation* (LING 2700, University of Pennsylvania), I asked whether changing word order helped a learner find word boundaries. The learner cuts where the probability of the next syllable is strictly lower than both neighboring probabilities. Here I also ask whether that spacing rule costs the learner whole words.
+In *Word Order and the Limits of Statistical Segmentation* (LING 2700, University of Pennsylvania), I asked whether changing word order helped a learner find word boundaries. The learner cuts where the probability of the next syllable is strictly lower than both neighboring probabilities. That rule prevents two cuts from being neighbors. In the Python follow-up I asked how many whole words the learner misses because of it.
 
 The paper and this repository use the same 28,353 English and 9,378 German utterances. In recorded order, the original rule found 17,449 of 68,286 English boundaries and 8,748 of 27,646 German boundaries. The recorded-order scores match Table 2 of the paper.
 
@@ -44,7 +44,7 @@ A strict local minimum has a lower score than both neighbors. This rule excludes
 
 For **C**, picking the cheapest gap first can fail. With costs `[2, 1, 2, 100]` and two cuts, choosing 1 blocks both 2s and forces a total of 101. The two 2s cost just 4.
 
-In [constrained](fixed_budget.py#L64-L88), `F(i, j)` is the cheapest way to place *j* more cuts starting at index *i*. Skipping the gap advances one position. Taking it advances two.
+In [constrained](fixed_budget.py#L64-L91), `F(i, j)` is the cheapest way to place *j* more cuts starting at index *i*. Skipping the gap advances one position. Taking it advances two.
 
 ```text
 F(i, j) = min(F(i + 1, j), cost[i] + F(i + 2, j - 1))
@@ -54,7 +54,7 @@ The table stores costs. A forward pass takes a gap whenever doing so preserves t
 
 ### When rounding moves a boundary
 
-Gap 2 is the first eligible position. For a two-cut example with costs `[0.20, 0.15, 0.10, 0.15]`, gaps (2, 4) and (3, 5) both cost 0.30. Floating-point addition makes the earlier pair slightly more expensive. The study computes integer costs directly from counts, preserving ties before the [equality check](fixed_budget.py#L82).
+Gap 2 is the first eligible position. For a two-cut example with costs `[0.20, 0.15, 0.10, 0.15]`, gaps (2, 4) and (3, 5) both cost 0.30. Floating-point addition makes the earlier pair slightly more expensive. The study computes integer costs directly from counts, preserving ties before the [equality check](fixed_budget.py#L85).
 
 ```python
 from fixed_budget import constrained

@@ -92,8 +92,11 @@ def constrained(costs, k):
 
 
 def unrestricted(costs, k):
+    if type(k) is not int or not 0 <= k <= len(costs):
+        raise ValueError("infeasible cut budget")
     # Stable sorting retains the earliest position among equal scores.
-    return tuple(sorted(i + 2 for i in sorted(range(len(costs)), key=costs.__getitem__)[:k]))
+    cheapest = sorted(range(len(costs)), key=costs.__getitem__)[:k]
+    return tuple(i + 2 for i in sorted(cheapest))
 
 
 def expand(subset):

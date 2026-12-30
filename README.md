@@ -10,9 +10,9 @@ In my LING 2700 paper at Penn, shuffling the German sample lowered boundary F1 b
 
 In *yellow toy wagon*, the original learner can never recover *toy*. The transition before *toy* would have to be less likely than the one after it, and the one after it would have to be less likely than the one before it.
 
-For the follow-up I kept the number of cuts in each utterance fixed and compared two optimizers. Each placed **27,484 cuts** across **37,731 utterances**. The one that allowed adjacent cuts found **9 more correct boundaries** and **951 more whole words**. These are in-sample counts.
+For the follow-up I kept the number of cuts in each utterance fixed and compared two optimizers. Each placed **27,484 cuts** across **37,731 utterances**. In sample, allowing adjacent cuts gave me **9 more correct boundaries** and **951 more whole words** on net. I checked the word lengths. The optimizer recovered 1,563 more one-syllable words and 612 fewer longer words.
 
-[Read the optimizer](fixed_budget.py#L64-L88) · [See the tie-breaking test](test_fixed_budget.py#L20-L37) · [Inspect the counts](results/diagnostics/length.csv)
+[Read the optimizer](fixed_budget.py#L64-L91) · [See the tie-breaking test](test_fixed_budget.py#L20-L37) · [Inspect the counts](results/diagnostics/length.csv)
 
 ## How can both numbers be right?
 
@@ -38,7 +38,7 @@ This runs the example and shows how rounding can change which tied solution the 
 
 The verifier also checks movement counts, held-out scores, fixed-budget comparisons and agreement between the CSV and JSON diagnostics. It recalculates standardized recall by length band. For exact lengths, only the language summaries are saved, so it checks the reported difference between them.
 
-Run `python3 -m unittest -v` for 19 regression tests. Seventeen use the standard library. Two test the NumPy shuffle implementation.
+Run `python3 -m unittest -v` for the regression suite. Of the 21 tests, 19 use only the standard library. The two shuffle tests need NumPy.
 
 ## What happens when two solutions tie?
 
@@ -63,7 +63,7 @@ Each recovered word counts once. The [breakdown by word length](results/diagnost
 
 | File | What to look for |
 | --- | --- |
-| [fixed_budget.py](fixed_budget.py#L64-L88) | A backward pass computes minimum costs. A forward pass recovers the earliest optimal cuts. |
+| [fixed_budget.py](fixed_budget.py#L64-L91) | A backward pass computes minimum costs. A forward pass recovers the earliest optimal cuts. |
 | [ties.py](ties.py) | Counts all optimal solutions and retrieves any one by rank. |
 | [diagnose.py](diagnose.py) | Counts which boundaries and words each method gains or loses. |
 | [segment.py](segment.py) | Permutes words within utterances and refits the transition scores on each draw. |

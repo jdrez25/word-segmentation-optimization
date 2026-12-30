@@ -1,6 +1,6 @@
 # Which cuts survive a different tie break?
 
-[The original optimizer](fixed_budget.py) returns the earliest minimum-cost solution. It can recover a word even when another equally good solution misses every boundary of that word.
+When two segmentations cost the same, [my optimizer](fixed_budget.py) takes the earlier cuts. I wanted to know how much that choice could change the word count.
 
 Consider the [nine-syllable test](test_fixed_budget.py) with the synthetic reference `ab cd efghi`. Its eight gap scores, on a scale of 60, are `60 12 9 6 9 20 15 60`. Strict dips at gaps 4 and 7 set the budget to two. Only gaps 2 through 7 are eligible.
 
@@ -9,7 +9,7 @@ Consider the [nine-syllable test](test_fixed_budget.py) with the synthetic refer
 | 0 | 2, 4 | 12 + 6 | `ab cd efghi` | 3 |
 | 1 | 3, 5 | 9 + 9 | `abc de fghi` | 0 |
 
-Both optima cost 18. The earlier one gets all three words right. Under a uniform draw over optimal solutions the expected score is 1.5 words. This example leaves the [reported corpus results](README.md) unchanged. Measuring the effect on those results would require the original per-utterance scores.
+Both solutions cost 18. One gets all three words right. The other misses all three. If I pick between them at random with equal probability, I recover 1.5 words on average. This example leaves the [reported corpus results](README.md) unchanged. Measuring the effect on those results would require the original per-utterance scores.
 
 ## Try the second solution
 

@@ -40,6 +40,10 @@ class TestCuts(unittest.TestCase):
         for costs, k in [([1, -5, 1], 2), ([1, 2], 2), ([2, 3], -1)]:
             with self.subTest(costs=costs, k=k), self.assertRaises(ValueError):
                 constrained(costs, k)
+        self.assertEqual(unrestricted([2, 1], 2), (2, 3))
+        for k in (-1, 3, True, 1.5):
+            with self.subTest(k=k), self.assertRaises(ValueError):
+                unrestricted([2, 1], k)
 
     def test_scaling_preserves_exact_ties(self):
         for solver in (constrained, unrestricted):
