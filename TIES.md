@@ -1,6 +1,6 @@
 # Which cuts survive a different tie break?
 
-When two segmentations cost the same, [my optimizer](fixed_budget.py) takes the earlier cuts. I wanted to know how much that choice could change the word count.
+If two ways of splitting a sentence cost the same, [my optimizer](fixed_budget.py) takes the earlier cuts. Could that choice alone take me from recovering every word to missing all of them?
 
 Consider the [nine-syllable test](test_fixed_budget.py) with the synthetic reference `ab cd efghi`. Its eight gap scores, on a scale of 60, are `60 12 9 6 9 20 15 60`. Strict dips at gaps 4 and 7 set the budget to two. Only gaps 2 through 7 are eligible.
 
@@ -20,7 +20,7 @@ python3 ties.py 2 12 9 6 9 20 15 --rank 1
 python3 -m unittest -v test_ties
 ```
 
-A word needs both endpoints and no internal cut. Multiplying boundary frequencies gives the wrong answer for `cd`. Its endpoints each occur half the time, but they always occur together.
+A word needs both endpoints and no internal cut. Multiplying boundary frequencies gives the wrong answer for `cd`. Each endpoint occurs half the time. They always occur together, so the chance of recovering `cd` is 1/2. Multiplying would give 1/4.
 
 ```python
 from fractions import Fraction

@@ -1,6 +1,6 @@
 # Word Order and the Limits of Statistical Segmentation
 
-I thought a learner would find more word boundaries if I broke up familiar phrases. I shuffled the words within each utterance, fit the learner again and got the opposite result in both English and German.
+I thought a learner would find more word boundaries if I broke up familiar phrases. I shuffled the words in each utterance and fit the learner again. Its boundary F1 fell in both English and German.
 
 In my LING 2700 paper at Penn, shuffling the German sample lowered boundary F1 by **2.78 percentage points** on average. When I swapped only words with the same number of syllables, the difference fell to **0.29 points**. That second shuffle leaves every true boundary in place. It also changes fewer utterances, so the comparison alone can’t tell us how much of the difference comes from word length.
 
@@ -10,7 +10,7 @@ In my LING 2700 paper at Penn, shuffling the German sample lowered boundary F1 b
 
 In *yellow toy wagon*, the original learner can never recover *toy*. The transition before *toy* would have to be less likely than the one after it, and the one after it would have to be less likely than the one before it.
 
-For the follow-up I kept the number of cuts in each utterance fixed and compared two optimizers. Each placed **27,484 cuts** across **37,731 utterances**. In sample, allowing adjacent cuts gave me **9 more correct boundaries** and **951 more whole words** on net. I checked the word lengths. The optimizer recovered 1,563 more one-syllable words and 612 fewer longer words.
+I wrote two optimizers and gave each the same number of cuts per utterance. Only one could put two cuts next to each other. Each placed **27,484 cuts** across **37,731 utterances**. In sample, allowing adjacent cuts gave me **9 more correct boundaries** and **951 more whole words** on net. I checked the word lengths. The optimizer recovered 1,563 more one-syllable words and 612 fewer longer words.
 
 [Read the optimizer](fixed_budget.py#L64-L91) · [See the tie-breaking test](test_fixed_budget.py#L20-L37) · [Inspect the counts](results/diagnostics/length.csv)
 
@@ -26,6 +26,14 @@ Consider seven syllables, written as letters. Each method gets two cuts. The spa
 
 Both predictions get two boundaries right. Moving the second cut from after **e** to after **c** isolates a whole word. A boundary score gives both predictions equal credit. An exact word requires both endpoints and no extra cut inside.
 
+## What if the learner has never seen a pair of syllables?
+
+I tested the original learner on [five held-out folds per language](results/unseen.json). I kept every copy of the same syllable sequence in one fold. A speaker could still appear in several folds.
+
+Suppose the learner has seen `ab` and `cd` but never `bc`. In `abcd`, giving `bc` a probability of zero puts a cut between **b** and **c**. Skipping any window with an unfamiliar pair leaves the four syllables together.
+
+In English, the zero rule added 4,600 cuts. Of those, 4,563 landed on true boundaries. Across the five folds, boundary F1 rose from **27.05% to 36.45%** in English and from **29.65% to 42.63%** in German. These scores compare two ways to handle unfamiliar pairs. The adjacent-cut experiment above used the training data for scoring.
+
 ## Run it locally
 
 From the repository root, with Python 3.10 or newer and assertions enabled, run
@@ -38,7 +46,9 @@ This runs the example and shows how rounding can change which tied solution the 
 
 The verifier also checks movement counts, held-out scores, fixed-budget comparisons and agreement between the CSV and JSON diagnostics. It recalculates standardized recall by length band. For exact lengths, only the language summaries are saved, so it checks the reported difference between them.
 
-Run `python3 -m unittest -v` for the regression suite. Of the 21 tests, 19 use only the standard library. The two shuffle tests need NumPy.
+I also [tested the verifier](test_analysis.py). I changed one statistic at a time in a copy of the results and left the underlying counts alone. The verifier caught all eight changes.
+
+Run `python3 -m unittest -v` for the regression suite. The two shuffle tests need NumPy. The other tests use the standard library.
 
 ## What happens when two solutions tie?
 

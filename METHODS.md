@@ -23,7 +23,7 @@ The paper used 99 draws per language and condition. Appendix A describes the bro
 
 ### Held-out utterances
 
-In the paper, two turns with the same syllables in different orders went into the same fold. In [unseen.py](unseen.py), they can go into different folds. Only identical ordered sequences must stay together. The [fold results](results/unseen.json) compare two ways to score unfamiliar transitions. The paper also varied word order separately in training and testing and checked which turns moved and which pairs were familiar. The scripts here don’t reproduce all the comparisons in Tables 5–7.
+In the paper, two turns with the same syllables in different orders went into the same fold. In [unseen.py](unseen.py), they can go into different folds. Only identical ordered sequences must stay together. I tried two ways of handling a pair I’d never seen in training. I either skipped the three-pair window containing it or gave the pair a probability of zero. The [fold results](results/unseen.json) show what changed on held-out utterances. The paper also varied word order separately in training and testing and checked which turns moved and which pairs were familiar. The scripts here don’t reproduce all the comparisons in Tables 5–7.
 
 ### Fixed number of cuts
 
@@ -42,7 +42,7 @@ A strict local minimum has a lower score than both neighbors. This rule excludes
 | C | Minimize total cost over *k* nonadjacent gaps. |
 | D | Pick the *k* lowest costs with no spacing constraint. |
 
-For **C**, picking the cheapest gap first can fail. With costs `[2, 1, 2, 100]` and two cuts, choosing 1 blocks both 2s and forces a total of 101. The two 2s cost just 4.
+Why use a dynamic program for **C**? Picking the cheapest gap first can leave me with an expensive second cut. With costs `[2, 1, 2, 100]` and two cuts, choosing 1 blocks both 2s and forces a total of 101. The two 2s cost just 4.
 
 In [constrained](fixed_budget.py#L64-L91), `F(i, j)` is the cheapest way to place *j* more cuts starting at index *i*. Skipping the gap advances one position. Taking it advances two.
 
