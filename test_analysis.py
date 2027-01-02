@@ -122,6 +122,49 @@ class TestAnalysis(unittest.TestCase):
 
 
 class TestPublishedResults(unittest.TestCase):
+    def test_cuts_require_eligible_windows(self):
+        path = Path(__file__).parent / "results" / "unseen.json"
+        for all_unseen, policy in ((False, "novel_dip"), (True, "abstain")):
+            held = json.loads(path.read_text(encoding="utf-8"))["en"]
+            # Keep every score and fold total consistent, but remove one kind of window.
+            for sample in [held["pooled"]] + [f["test"] for f in held["folds"]]:
+                for key in ("eligible", "eligible_gold"):
+                    field = key + "_unseen_pair_in_window"
+                    sample[field] = sample[key] if all_unseen else 0
+                    sample[field + "_rate"] = float(all_unseen)
+            with self.subTest(policy=policy), self.assertRaisesRegex(AssertionError, policy):
+                verify.check_folds(held)
+
+    def test_fold_needs_room_for_hits_and_false_cuts(self):
+        path = Path(__file__).parent / "results" / "unseen.json"
+        data = path.read_text(encoding="utf-8")
+        first = json.loads(data)["en"]["folds"][0]["test"]
+        gold = first["eligible_gold"]
+        other = first["eligible"] - gold
+        unseen_gold = first["eligible_gold_unseen_pair_in_window"]
+        unseen_other = first["eligible_unseen_pair_in_window"] - unseen_gold
+        seen, novel = first["abstain"], first["novel_dip"]
+
+        # Leave one too few boundaries or nonboundaries in fold 0, keeping all scores intact.
+        cases = [
+            ("novel_dip", novel["hits"] - 1, unseen_other),
+            ("novel_dip", unseen_gold, novel["false_cuts"] - 1),
+            ("abstain", gold - seen["hits"] + 1, unseen_other),
+            ("abstain", unseen_gold, other - seen["false_cuts"] + 1),
+        ]
+        for policy, boundaries, nonboundaries in cases:
+            held = json.loads(data)["en"]
+            fold = held["folds"][0]["test"]
+            for key, value in (("eligible", boundaries + nonboundaries), ("eligible_gold", boundaries)):
+                field = key + "_unseen_pair_in_window"
+                delta = value - fold[field]
+                for sample in (fold, held["pooled"]):
+                    sample[field] += delta
+                    sample[field + "_rate"] = sample[field] / sample[key]
+            with self.subTest(policy=policy, boundaries=boundaries):
+                with self.assertRaisesRegex(AssertionError, f"fold 0 {policy}"):
+                    verify.check_folds(held)
+
     def test_corrupted_summaries(self):
         source = Path(__file__).parent / "results"
         # Change one field at a time, keeping all underlying counts intact.

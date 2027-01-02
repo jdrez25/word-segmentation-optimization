@@ -109,6 +109,20 @@ def check_draws(path, natural, control, draws, turns):
     return len(rows)
 
 
+def check_cut_windows(sample, name):
+    # Abstention cuts require three familiar pairs. Only an unseen middle pair
+    # can create an extra cut when unseen pairs get probability zero.
+    unseen = sample["eligible_unseen_pair_in_window"]
+    unseen_gold = sample["eligible_gold_unseen_pair_in_window"]
+    seen = sample["eligible"] - unseen
+    seen_gold = sample["eligible_gold"] - unseen_gold
+    for policy, windows, gold in (("abstain", seen, seen_gold), ("novel_dip", unseen, unseen_gold)):
+        score = sample[policy]
+        where = f"{name} {policy}"
+        assert score["hits"] <= gold, f"{where}: more hits than eligible boundaries"
+        assert score["false_cuts"] <= windows - gold, f"{where}: too few positions for false cuts"
+
+
 def check_folds(held):
     folds = held["folds"]
     pooled = held["pooled"]
@@ -151,6 +165,7 @@ def check_folds(held):
                 check_fields(score, where, missed=sample["gold"] - hits)
         for key in ("hits", "cuts"):
             assert sample["zero"][key] == sample["abstain"][key] + sample["novel_dip"][key]
+        check_cut_windows(sample, name)
 
 
 def check_natural(controls):
